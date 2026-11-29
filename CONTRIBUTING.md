@@ -1,6 +1,6 @@
 # Development
 
-Use **node 18+**.
+Use **node 24.15+**.
 
 Install prerequisites once: `bash bin/install.sh`.
 
@@ -27,6 +27,10 @@ To run unit tests use `npm run test` or `npm run coverage` command from the proj
 This repository contains example projects covered with end-to-end tests.
 To run them continuously use `npm run cypress`.
 Run `npm run e2e` to run e2e tests in headless Chrome.
+
+## Versions
+
+When a pull request changes what the library does, bump its version with `npm version patch --no-git-tag-version`, or with `minor` for a new feature.
 
 ## Pre-commit
 

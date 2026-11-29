@@ -88,14 +88,17 @@ export const init = <State extends Record<string, unknown>>(
     rootComponent = () => buildNodesMap(f())
     domNodesMap = rootComponent()
     // Top-level component should always have an id equal to a root element's id
-    const rootId: string = domNodesMap.keys().next().value
+    const [rootId] = domNodesMap.keys()
+    if (rootId === undefined) {
+      throw new Error("The root component has no element with an id.")
+    }
     const root = document.getElementById(rootId)
     const rootNode = domNodesMap.get(rootId)?.node
     if (root && rootNode) {
       root.replaceWith(rootNode)
     } else {
       throw new Error(
-        `Root DOM element's id does not correspond to the defined application root id "${rootId}".`
+        `The document has no element with the id "${rootId}" of the root component.`
       )
     }
   }
@@ -228,12 +231,11 @@ const applyPurityKey = (() => {
  * Tagged template to compute the html string from a string literal
  */
 export const render = (
-  [first, ...strings]: TemplateStringsArray,
+  strings: TemplateStringsArray,
   ...args: Array<Argument | EventHandler>
 ): string => {
   const precomputedString: string = strings.reduce(
-    ($, item, i) => `${$}__[${i}]__${item}`,
-    first
+    ($, item, i) => `${$}__[${i - 1}]__${item}`
   )
 
   const bindEventHandlers = (_: unknown, event: EventName, index: number) => {

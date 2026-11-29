@@ -20,6 +20,9 @@ export const downloadUserData = async (): Promise<void> => {
 
 export const uploadUserData: EventHandler = async ({target: {files}}) => {
   const [file] = files as FileList
+  if (!file) {
+    return
+  }
   try {
     const text = await textFileReader(file)
     const tasks: BaseTask[] = JSON.parse(text)

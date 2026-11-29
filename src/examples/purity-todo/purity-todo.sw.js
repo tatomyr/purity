@@ -1,9 +1,11 @@
-const appScope = (self as any).registration.scope
+const appScope = self.registration.scope
 
 const cacheName = `${appScope}@2.22`
 const contentToCache = [
   "./",
   "./index.html",
+  "./manifest.json",
+  "../../reset.css",
   // FIXME: wrong caching?
   "./assets/images/todo-icon-48.png",
   "./assets/images/todo-icon-192.png",
@@ -11,10 +13,9 @@ const contentToCache = [
   "./assets/images/preloader.gif",
   "./assets/images/icon-pack/idea.svg",
   "./assets/images/icon-pack/forbidden.svg",
-  "manifest.json",
 ]
 
-self.addEventListener("install", (e: any) => {
+self.addEventListener("install", e => {
   console.log(`[purity-todo.sw.js] Install`)
   e.waitUntil(
     (async () => {
@@ -25,7 +26,7 @@ self.addEventListener("install", (e: any) => {
   )
 })
 
-self.addEventListener("activate", (e: any) => {
+self.addEventListener("activate", e => {
   console.log(`[purity-todo.sw.js] Activate`)
   caches.keys().then(console.log)
   e.waitUntil(
@@ -44,7 +45,7 @@ self.addEventListener("activate", (e: any) => {
   )
 })
 
-self.addEventListener("fetch", (e: any) => {
+self.addEventListener("fetch", e => {
   e.respondWith(
     (async () => {
       const r = await caches.match(e.request)
