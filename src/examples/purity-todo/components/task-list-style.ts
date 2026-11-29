@@ -38,11 +38,13 @@ export const taskListStyle = (): string => render`
     }
 
     ol#task-list .task-item .${ITEM_DESCRIPTION} {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
       flex-grow: 1;
-      padding: 2px 8px;
-      max-height: 3rem;
+      padding: 0 8px;
       width: 100%;
-      word-break: break-word;
+      overflow-wrap: anywhere;
       overflow: hidden;
     }
 
@@ -51,10 +53,7 @@ export const taskListStyle = (): string => render`
     }
 
     .${ITEM_DESCRIPTION} .subtask-inline::before {
-      display: inline-block;
-      content: "⊡";
-      margin-right: 0.5rem;
-      margin-left: 0.5rem;
+      content: " ⊡\u00a0";
       color: var(--subtask-color);
     }
 
@@ -76,9 +75,6 @@ export const taskListStyle = (): string => render`
         filter: grayscale(1);
         opacity: var(--completed-opacity);
       }
-    }
-
-    ol#task-list .task-item.stale {
     }
 
   </style>
