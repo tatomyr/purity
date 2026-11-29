@@ -1,8 +1,12 @@
 import {render} from "../../../index.js"
-import {downloadUserData, uploadUserData} from "../services/settings.js"
+import {IMAGE_PROVIDERS, getImageProvider} from "../services/images.js"
+import {
+  downloadUserData,
+  selectImageProvider,
+  uploadUserData,
+} from "../services/settings.js"
 import {lineContainerCSS, lineTextCSS} from "./modal-style.js"
 import {ACTION_BUTTON} from "./app-style.js"
-import {version} from "./version.js"
 
 const settingsStyle = () => render`
   <style>
@@ -18,10 +22,12 @@ const settingsStyle = () => render`
       ${lineTextCSS}
     }
 
-    ul.settings li #version {
-      width: auto;
-      font-size: 1.5rem;
-      line-height: 2;
+    ul.settings li select {
+      margin: 0 8px;
+      font-size: 1rem;
+      background-color: var(--input-bg);
+      color: var(--input-color);
+      border: none;
     }
 
   </style>
@@ -48,7 +54,16 @@ export const settings = (): string => render`
       </label>
     </li>
     <li>
-      ${version()}
+      <p>Pictures</p>
+      <select ::change=${selectImageProvider}>
+        ${IMAGE_PROVIDERS.map(
+          ({id, name}) => render`
+            <option value="${id}" ${id === getImageProvider().id && "selected"}>
+              ${name}
+            </option>
+          `
+        )}
+      </select>
     </li>
   </ul>
   ${settingsStyle()}

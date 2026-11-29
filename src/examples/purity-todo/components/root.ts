@@ -1,9 +1,11 @@
 import {render} from "../../../index.js"
 import {state, theIntrospector} from "../app.js"
+import {closeInfo} from "../services/info.js"
 import {closeSettings} from "../services/settings.js"
 import {closeTaskDetails} from "../services/task-details.js"
 import {appStyle} from "./app-style.js"
 import {header} from "./header.js"
+import {info} from "./info.js"
 import {inputForm} from "./input-form.js"
 import {modal} from "./modal.js"
 import {modalStyle} from "./modal-style.js"
@@ -24,6 +26,16 @@ export const root = (): string => render`
           title: "Settings",
           content: settings(),
           close: closeSettings,
+        })
+      }
+    </div>
+    <div id="info">
+      ${
+        state.isInfoModalOpen &&
+        modal({
+          title: "Info",
+          content: info(),
+          close: closeInfo,
         })
       }
     </div>

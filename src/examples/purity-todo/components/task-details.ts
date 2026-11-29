@@ -76,8 +76,9 @@ const handleAddSubtask: EventHandler = () => {
     ?.focus()
 }
 
-const imageAttribution = ({attribution, source = ""}: Image) =>
-  attribution &&
+// A picture whose license requires no attribution has no source.
+const imageAttribution = ({attribution = "", source}: Image) =>
+  source &&
   render`
     <a
       class="attribution"
@@ -86,7 +87,7 @@ const imageAttribution = ({attribution, source = ""}: Image) =>
       target="_blank"
       rel="noopener"
     >
-      ©
+      © ${sanitize(attribution)}
     </a>
   `
 

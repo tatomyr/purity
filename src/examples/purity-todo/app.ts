@@ -37,6 +37,8 @@ export type AppState = {
   view: ViewFilter
   input: string
   isSettingsModalOpen: boolean
+  isInfoModalOpen: boolean
+  imageProviderId?: string
   taskDetailId?: string
   tasks: Task[]
   taskListElement: HTMLElement | null
@@ -46,6 +48,8 @@ export const initialState: AppState = {
   view: "active",
   input: "",
   isSettingsModalOpen: false,
+  isInfoModalOpen: false,
+  imageProviderId: get({imageProviderId: undefined}).imageProviderId,
   tasks: get({tasks: []}).tasks,
   taskListElement: null,
 }

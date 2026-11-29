@@ -9,7 +9,10 @@ export type JSONValue =
   | JSONValue[]
   | {[key: string]: JSONValue}
 
-export const {put, get} = ls<{tasks: BaseTask[]}>("purity-todo")
+export const {put, get} = ls<{
+  tasks: BaseTask[]
+  imageProviderId?: string
+}>("purity-todo")
 
 const migrate = () => {
   // Migrate 2.9 -> 2.10

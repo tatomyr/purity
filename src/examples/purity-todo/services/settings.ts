@@ -40,6 +40,11 @@ export const uploadUserData: EventHandler = async ({target: {files}}) => {
   }
 }
 
+export const selectImageProvider: EventHandler = ({target: {value}}) => {
+  setState(() => ({imageProviderId: value}))
+  put({imageProviderId: value})
+}
+
 export const closeSettings = (): void =>
   setState(() => ({isSettingsModalOpen: false}))
 
