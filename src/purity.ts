@@ -83,7 +83,7 @@ export const init = <State extends Record<string, unknown>>(
   /**
    * Mounts an App to DOM
    */
-  function mount(f: () => string) {
+  const mount = (f: () => string) => {
     // Setting up rootComponent
     rootComponent = () => buildNodesMap(f())
     domNodesMap = rootComponent()
@@ -101,40 +101,44 @@ export const init = <State extends Record<string, unknown>>(
   }
 
   /**
-   * Updates element's attributes from current state to one specified in newNode
+   * Updates the changed attributes of the element to the ones specified in newNode
    */
-  function updateAttributes(element: HTMLElement, newNode: VirtualNodes) {
-    for (const {name} of element.attributes) {
-      element.removeAttribute(name)
-    }
-    for (const {name, value} of newNode.node.attributes) {
-      element.setAttribute(name, value)
+  const updateAttributes = (element: HTMLElement, newNode: VirtualNodes) => {
+    for (const name of getChangedAttributeNames(element, newNode.node)) {
+      const value = newNode.node.getAttribute(name)
+      if (value === null) {
+        element.removeAttribute(name)
+      } else {
+        element.setAttribute(name, value)
+      }
     }
   }
 
   /**
    * Forces html re-rendering with the current state
    */
-  function rerender() {
+  const rerender = () => {
     if (!rootComponent) {
       throw new Error(
         "Cannot rerender: app has not been mounted. Call mount() first."
       )
     }
     const newNodesMap = rootComponent()
-    console.warn("Updating DOM...")
+    console.warn(
+      `Updating DOM ${
+        event ? `on the "${event.type}" event` : "outside an event handler"
+      }...`
+    )
     for (const [id, domNode] of domNodesMap) {
       const newNode = newNodesMap.get(id)
       // Since we depend on the shallow comparison, we must only care about updating changed nodes.
       if (newNode && domNode.shallow.outerHTML !== newNode.shallow.outerHTML) {
         const elementById = document.getElementById(id)
         if (elementById) {
+          __logBeforeTheUpdate({element: elementById, domNode, newNode})
           updateAttributes(elementById, newNode)
           if (domNode.shallow.innerHTML !== newNode.shallow.innerHTML) {
             elementById.innerHTML = newNode.node.innerHTML
-            console.warn(`\t🔴 #${id} re-rendered`)
-          } else {
-            console.warn(`\t🟡 #${id} not changed`)
           }
         } else {
           throw new Error(`There is no element in the DOM with id "${id}".`)
@@ -168,6 +172,40 @@ const clearFalsy = <T extends Verified>(x: T | Rejected): T | "" =>
 
 const joinIfArray = (x: Verified): Allowed =>
   Array.isArray(x) ? x.join("") : x
+
+const getChangedAttributeNames = (
+  element: HTMLElement,
+  newNode: HTMLElement
+): string[] =>
+  [
+    ...new Set([
+      ...element.getAttributeNames(),
+      ...newNode.getAttributeNames(),
+    ]),
+  ].filter(name => element.getAttribute(name) !== newNode.getAttribute(name))
+
+const __logBeforeTheUpdate = ({
+  element,
+  domNode,
+  newNode,
+}: {
+  element: HTMLElement
+  domNode: VirtualNodes
+  newNode: VirtualNodes
+}): void => {
+  const oldContent = domNode.shallow.innerHTML
+  const newContent = newNode.shallow.innerHTML
+  const changedAttributeNames = getChangedAttributeNames(element, newNode.node)
+  const changes = [
+    oldContent !== newContent &&
+      `🔴 chars: ${oldContent.length} → ${newContent.length}`,
+    changedAttributeNames.length > 0 &&
+      `🟡 attrs: ${changedAttributeNames.join(", ")} `,
+  ].filter(isTruthy)
+  if (changes.length > 0) {
+    console.warn(`\t#${element.id} ${changes.join(" ")}`)
+  }
+}
 
 /**
  * Increments the Purity Key and resets it after all sync operations completed

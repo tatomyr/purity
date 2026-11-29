@@ -183,7 +183,27 @@ describe("purity", () => {
       (document.querySelector("#color") as HTMLInputElement).style.color
     ).toEqual("red")
     expect(document.body.innerHTML).toEqual(
-      '<div id="root"><input style="color: red;" id="color"><button data-purity_flag="">Apply color</button></div>'
+      '<div id="root"><input id="color" style="color: red;"><button data-purity_flag="">Apply color</button></div>'
+    )
+  })
+  it("should remove the attributes that the new render does not have", () => {
+    app = init({isOpen: true})
+    app.mount(
+      () => render`
+        <div id="root">
+          <p
+            id="note"
+            ${
+              app.getState().isOpen &&
+              'class="open" title="Note" hidden data-a="1" data-b="2"'
+            }
+          ></p>
+        </div>
+      `
+    )
+    app.setState(() => ({isOpen: false}))
+    expect(document.body.innerHTML).toEqual(
+      '<div id="root"><p id="note"></p></div>'
     )
   })
   it("should handle conditional rendering & process arrays", () => {
