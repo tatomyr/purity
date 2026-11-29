@@ -31,6 +31,8 @@ Run `npm run e2e` to run e2e tests in headless Chrome.
 ## Versions
 
 When a pull request changes what the library does, bump its version with `npm version patch --no-git-tag-version`, or with `minor` for a new feature.
+The `versions` job of the pull request fails when `src/purity.ts` or the Purity Todo example changed and its version did not.
+The `no version bump` label on the pull request skips that job, for a change that alters no behaviour.
 
 ## Pre-commit
 
