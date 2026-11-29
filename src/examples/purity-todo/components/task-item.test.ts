@@ -32,7 +32,6 @@ describe("task-item", () => {
           class="
             task-item
             
-            stale
           "
         ><img
             src="image.png"
@@ -43,7 +42,7 @@ describe("task-item", () => {
             class="item-description"
             data-id="test"
             data-purity_click_0 data-purity_flag
-          ><span>test</span></div><button
+          >test</div><button
             id="delete-test"
             class="action-button delete-button hidden"
             data-id="test"
@@ -67,7 +66,6 @@ describe("task-item", () => {
           class="
             task-item
             completed
-            stale
           "
         ><img
             src="image.png"
@@ -78,7 +76,7 @@ describe("task-item", () => {
             class="item-description"
             data-id="test"
             data-purity_click_0 data-purity_flag
-          ><span>test</span></div><button
+          >test</div><button
             id="delete-test"
             class="action-button delete-button "
             data-id="test"
@@ -105,7 +103,6 @@ describe("task-item", () => {
           class="
             task-item
             
-            stale
           "
         ><img
             src="image.png"
@@ -116,7 +113,7 @@ describe("task-item", () => {
             class="item-description"
             data-id="test"
             data-purity_click_0 data-purity_flag
-          ><span>test</span><span class="subtask-inline">not checked (should be visible!)</span></div><button
+          >test<span class="subtask-inline">not checked (should be visible!)</span></div><button
             id="delete-test"
             class="action-button delete-button hidden"
             data-id="test"

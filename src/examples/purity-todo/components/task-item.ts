@@ -31,7 +31,7 @@ export const withItemDescription =
     }
   }
 
-export const subtaskItem = (item: Subtask) => render`
+export const inlineSubtask = (item: Subtask) => render`
   <span class="subtask-inline">
     ${item.description}
   </span>
@@ -41,7 +41,6 @@ export const taskItem = ({
   description,
   id,
   completed,
-  updatedAt,
   image,
   subtasks = [],
 }: Task) => render`
@@ -50,7 +49,6 @@ export const taskItem = ({
     class="
       task-item
       ${completed ? "completed" : ""}
-      ${Date.now() - updatedAt > 7 * 24 * 60 * 60 * 1000 ? "stale" : ""}
     "
   >
     <img
@@ -64,8 +62,8 @@ export const taskItem = ({
       data-id="${id}"
       ::click=${openTaskDetails}
     >
-      <span>${description.trim()}</span>
-      ${subtasks.filter(({checked}) => !checked).map(subtaskItem)}
+      ${description.trim()}
+      ${subtasks.filter(({checked}) => !checked).map(inlineSubtask)}
     </div>
     <button
       id="delete-${id}"

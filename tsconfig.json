@@ -4,7 +4,6 @@
     "outDir": "public",
     "declaration": true,
     "module": "nodenext",
-    "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitReturns": true
