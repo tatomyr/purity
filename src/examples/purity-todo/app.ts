@@ -5,8 +5,9 @@ import {get} from "./services/storage.js"
 export type ViewFilter = "active" | "completed"
 
 export type Image = {
-  link: string
-  searchText?: string
+  link?: string
+  attribution?: string
+  source?: string
   queries: {
     request?: {startIndex: number}
     nextPage?: {startIndex: number}

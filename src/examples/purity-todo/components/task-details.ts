@@ -4,7 +4,7 @@ import {fetchAndNormalizeImages} from "../services/images.js"
 import {cropSquare, getImgSrc, keepRatio} from "../services/image-processing.js"
 import {selectDetailedTask} from "../services/task-details.js"
 import {patchTask} from "../services/tasks.js"
-import {IMAGES, imageOnerror} from "../config/images.js"
+import {getImageSrc, imageOnerror} from "../config/images.js"
 import {SMALL_BUTTON, subtaskItem} from "./subtask-item.js"
 import {ACTION_BUTTON} from "./app-style.js"
 import {taskDetailsStyle} from "./task-details-style.js"
@@ -76,6 +76,20 @@ const handleAddSubtask: EventHandler = () => {
     ?.focus()
 }
 
+const imageAttribution = ({attribution, source = ""}: Image) =>
+  attribution &&
+  render`
+    <a
+      class="attribution"
+      href="${sanitize(source)}"
+      title="${sanitize(attribution)}"
+      target="_blank"
+      rel="noopener"
+    >
+      ©
+    </a>
+  `
+
 export const taskDetails = (): string => {
   const task = selectDetailedTask()
 
@@ -84,9 +98,10 @@ export const taskDetails = (): string => {
       <section class="task-details--image">
         <div id="fullscreen-image" class="fullscreen-image">
           <img
-            src="${task.isImageLoading ? IMAGES.LOADING : task?.image.link}"
+            src="${getImageSrc(task)}"
             onerror="${imageOnerror}"
           />
+          ${imageAttribution(task.image)}
           <div class="controls" id="controls">
             <button ::click=${makeChangeImage("current")}>
               ↻

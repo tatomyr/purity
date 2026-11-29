@@ -27,6 +27,17 @@ export const taskDetailsStyle = (): string => render`
       object-fit: cover;
     }
 
+    .task-details--image .attribution {
+      position: absolute;
+      top: 0;
+      right: 0;
+      padding: 2px 8px;
+      background: var(--modal-overlay-bg);
+      color: white;
+      text-decoration: none;
+      outline: none;
+    }
+
     .task-details--image .controls {
       position: absolute;
       bottom: 0;
