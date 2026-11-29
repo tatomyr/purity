@@ -31,7 +31,11 @@ export const taskDetailsStyle = (): string => render`
       position: absolute;
       top: 0;
       right: 0;
+      max-width: 100%;
       padding: 2px 8px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
       background: var(--modal-overlay-bg);
       color: white;
       text-decoration: none;

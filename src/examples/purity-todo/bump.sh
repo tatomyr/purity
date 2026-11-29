@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Increments the minor version of Purity Todo in the manifest and in the cache name of the service worker.
+# Increments the minor version of Purity Todo in the manifest and in the cache name of the service worker, and sets the release date in the manifest.
 
 cd "$(dirname "$0")"
 
@@ -17,5 +17,6 @@ fi
 
 perl -pi -e "s/Purity Todo \Q$current\E\"/Purity Todo $next\"/" $manifest
 perl -pi -e "s/\@\Q$current\E\`/\@$next\`/" $service_worker
+perl -pi -e "s/\"release_date\": \"[^\"]*\"/\"release_date\": \"$(date +%F)\"/" $manifest
 
 echo "Purity Todo: $current → $next"
