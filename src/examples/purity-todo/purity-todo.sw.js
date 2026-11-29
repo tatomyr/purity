@@ -1,6 +1,6 @@
 const appScope = self.registration.scope
 
-const cacheName = `${appScope}@2.22`
+const cacheName = `${appScope}@2.23`
 const contentToCache = [
   "./",
   "./index.html",
