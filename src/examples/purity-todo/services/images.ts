@@ -6,8 +6,8 @@ const API_PATH = "https://api.openverse.org/v1/images/"
 type ImageSearchResponse = {
   page_count: number
   results: {
-    url: string;
-    thumbnail: string;
+    url: string
+    thumbnail: string
   }[]
 }
 
