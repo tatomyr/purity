@@ -1,6 +1,6 @@
 const appScope = self.registration.scope
 
-const cacheName = `${appScope}@2.24`
+const cacheName = `${appScope}@2.25`
 const contentToCache = [
   "./",
   "./index.html",
@@ -9,7 +9,7 @@ const contentToCache = [
   "./assets/images/todo-icon-48.png",
   "./assets/images/todo-icon-192.png",
   "./assets/images/todo-icon-512.png",
-  "./assets/images/preloader.gif",
+  "./assets/images/preloader.svg",
   "./assets/images/icon-pack/idea.svg",
   "./assets/images/icon-pack/forbidden.svg",
 ]

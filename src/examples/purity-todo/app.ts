@@ -1,16 +1,16 @@
 import {init, makeAsync} from "../../index.js"
 import {makeIntrospector} from "../../introspector.js"
 import {get} from "./services/storage.js"
-import type {QueryType} from "./services/google-api.js"
 
 export type ViewFilter = "active" | "completed"
 
 export type Image = {
   link: string
+  searchText?: string
   queries: {
-    request?: Pick<QueryType, "startIndex">
-    nextPage?: Pick<QueryType, "startIndex">
-    previousPage?: Pick<QueryType, "startIndex">
+    request?: {startIndex: number}
+    nextPage?: {startIndex: number}
+    previousPage?: {startIndex: number}
   }
 }
 

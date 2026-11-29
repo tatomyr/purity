@@ -17,11 +17,14 @@ export const taskDetailsStyle = (): string => render`
       height: min(90vw, 33vh);
       max-height: min(90vw, 33vh);
       transition: height .2s ease-in;
-
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-position: center;
       position: relative;
+    }
+
+    .task-details--image .fullscreen-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .task-details--image .controls {

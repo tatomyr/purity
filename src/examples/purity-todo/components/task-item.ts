@@ -1,5 +1,5 @@
 import {render} from "../../../index.js"
-import {IMAGES} from "../config/images.js"
+import {imageOnerror} from "../config/images.js"
 import {openTaskDetails} from "../services/task-details.js"
 import {ACTION_BUTTON} from "./app-style.js"
 import type {Subtask, Task} from "../app.js"
@@ -53,7 +53,7 @@ export const taskItem = ({
   >
     <img
       src="${image.link}"
-      onerror="this.onerror = null; this.src = '${IMAGES.BROKEN}'"
+      onerror="${imageOnerror}"
       loading="lazy"
     />
     <div
