@@ -4,7 +4,7 @@ import {fetchAndNormalizeImages} from "../services/images.js"
 import {cropSquare, getImgSrc, keepRatio} from "../services/image-processing.js"
 import {selectDetailedTask} from "../services/task-details.js"
 import {patchTask} from "../services/tasks.js"
-import {IMAGES} from "../config/images.js"
+import {IMAGES, imageOnerror} from "../config/images.js"
 import {SMALL_BUTTON, subtaskItem} from "./subtask-item.js"
 import {ACTION_BUTTON} from "./app-style.js"
 import {taskDetailsStyle} from "./task-details-style.js"
@@ -82,13 +82,11 @@ export const taskDetails = (): string => {
   return render`
     <div class="task-details--wrapper">
       <section class="task-details--image">
-        <div
-          id="fullscreen-image"
-          class="fullscreen-image"
-          style="background-image: url('${
-            task.isImageLoading ? IMAGES.LOADING : task?.image.link
-          }');"
-        >
+        <div id="fullscreen-image" class="fullscreen-image">
+          <img
+            src="${task.isImageLoading ? IMAGES.LOADING : task?.image.link}"
+            onerror="${imageOnerror}"
+          />
           <div class="controls" id="controls">
             <button ::click=${makeChangeImage("current")}>
               ↻
