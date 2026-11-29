@@ -143,13 +143,11 @@ describe("purity", () => {
     expect(() => {
       app.mount(WrongRoot)
     }).toThrow(
-      `Root DOM element's id does not correspond to the defined application root id "wrong-root".`
+      `The document has no element with the id "wrong-root" of the root component.`
     )
     expect(() => {
       app.mount(NoRoot)
-    }).toThrow(
-      `Root DOM element's id does not correspond to the defined application root id "undefined".`
-    )
+    }).toThrow("The root component has no element with an id.")
   })
   it(`
     should not change innerHTML when only attributes have changed in the wrapper tag

@@ -23,15 +23,15 @@ export const normalizeQuery = (
   queries: ImageSearchResponse["queries"],
   name: keyof ImageSearchResponse["queries"]
 ): Record<string, {startIndex: number}> | undefined => {
-  const query = queries[name]
-  return query && {[name]: {startIndex: query[0].startIndex}}
+  const [query] = queries[name] ?? []
+  return query && {[name]: {startIndex: query.startIndex}}
 }
 
 export const fetchAndNormalizeImages = async (
   task: Task,
   startIndex?: number
 ): Promise<Image> => {
-  const {items: [{link = IMAGES.UNDEFINED_TASK}] = [{}], queries} =
+  const {items: [{link = IMAGES.UNDEFINED_TASK} = {}] = [], queries} =
     await fetchImages(task.description, startIndex)
   const image: Image = {
     link,

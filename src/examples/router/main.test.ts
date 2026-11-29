@@ -1,3 +1,4 @@
+// @vitest-environment-options {"url": "http://localhost:3000/#/"}
 import {describe, expect, it, vi} from "vitest"
 
 import {delay} from "../../index.js"

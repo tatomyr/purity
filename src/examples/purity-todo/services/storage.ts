@@ -17,8 +17,10 @@ const migrate = () => {
   if (!localStorage["purity-todo"] && localStorage.tasks) {
     console.warn("Migrating to v2.10")
 
-    const retrieveJSON = <D extends JSONValue>(obj: {[key: string]: D}): D => {
-      const [[key, defaultValue]] = Object.entries(obj)
+    const retrieveJSON = <D extends JSONValue>(
+      key: string,
+      defaultValue: D
+    ): D => {
       try {
         return (
           JSON.parse(window.localStorage.getItem(key) as string) || defaultValue
@@ -30,7 +32,7 @@ const migrate = () => {
 
     console.warn("Previous:", localStorage.tasks)
 
-    const tasks = retrieveJSON({tasks: []})
+    const tasks = retrieveJSON("tasks", [])
     put({tasks})
     localStorage.removeItem("tasks")
   }

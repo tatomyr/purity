@@ -11,7 +11,7 @@ export const getParams = (): Match => match
 export const Switch = (
   routes: Record<string, (match: Match) => string>
 ): string | undefined => {
-  for (const path in routes) {
+  for (const [path, route] of Object.entries(routes)) {
     const params = (path.match(/:(\w+)/g) || []).map(param => param.slice(1))
     const matchRe = new RegExp(path.replace(/:\w+/g, "(\\w+[\\w\\-\\.]*)"))
     const matches = window.location.hash.match(matchRe)
@@ -20,7 +20,7 @@ export const Switch = (
     }
     const [_, ...args] = matches
     match = params.reduce(($, param, i) => ({...$, [param]: args[i]}), {})
-    return routes[path](match)
+    return route(match)
   }
   return undefined
 }
