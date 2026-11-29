@@ -6,7 +6,6 @@ const contentToCache = [
   "./index.html",
   "./manifest.json",
   "../../reset.css",
-  // FIXME: wrong caching?
   "./assets/images/todo-icon-48.png",
   "./assets/images/todo-icon-192.png",
   "./assets/images/todo-icon-512.png",
