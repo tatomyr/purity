@@ -1,6 +1,5 @@
 import {render, sanitize} from "../../../index.js"
 import {setState, state} from "../app.js"
-import {IMAGES} from "../config/images.js"
 import {handleError} from "../services/error.js"
 import {fetchAndNormalizeImages} from "../services/images.js"
 import {resetInput} from "../services/input-form.js"
@@ -55,10 +54,7 @@ const createTask: EventHandler = async e => {
     patchTask({...task, image})
   } catch (err) {
     handleError(err)
-    patchTask({
-      ...task,
-      image: {link: IMAGES.UNDEFINED_TASK, queries: {}},
-    })
+    patchTask({...task, image: {queries: {}}})
   }
 }
 

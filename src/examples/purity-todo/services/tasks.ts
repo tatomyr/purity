@@ -1,6 +1,5 @@
 import {md5, sanitize} from "../../../index.js"
 import {setState, state} from "../app.js"
-import {IMAGES} from "../config/images.js"
 import {put} from "./storage.js"
 import type {AppState, BaseTask, Task} from "../app.js"
 
@@ -17,10 +16,7 @@ export const prepareTask = (description: string): Task => {
     completed: false,
     createdAt: now,
     updatedAt: now,
-    image: {
-      link: IMAGES.LOADING,
-      queries: {},
-    },
+    image: {queries: {}},
   }
   return task
 }
