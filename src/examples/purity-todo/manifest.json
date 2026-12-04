@@ -1,8 +1,8 @@
 {
-  "name": "Purity Todo 2.27",
+  "name": "Purity Todo 2.28",
   "short_name": "ToDo",
   "description": "Todo list written with purity.js",
-  "release_date": "2026-11-29",
+  "release_date": "2026-12-04",
   "icons": [
     {
       "src": "./assets/images/todo-icon-48.png",

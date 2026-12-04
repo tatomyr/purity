@@ -1,66 +1,44 @@
-const appScope = self.registration.scope
+const cacheName = self.registration.scope
 
-const cacheName = `${appScope}@2.27`
-const contentToCache = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "../../reset.css",
-  "./assets/images/todo-icon-48.png",
-  "./assets/images/todo-icon-192.png",
-  "./assets/images/todo-icon-512.png",
-  "./assets/images/preloader.svg",
-  "./assets/images/icon-pack/idea.svg",
-  "./assets/images/icon-pack/forbidden.svg",
-]
+self.addEventListener("install", () => {
+  self.skipWaiting()
+})
 
-self.addEventListener("install", e => {
-  console.log(`[purity-todo.sw.js] Install`)
+// FIXME: remove this handler once most installed copies run 2.28 or later.
+self.addEventListener("activate", e => {
+  // Migrate 2.27 -> 2.28
+  // A cache had the version in its name, and the new one does not, so the old ones are deleted.
+  // Do not delete other caches since this app shares the same origin as others
+  // (especially 'Lord of Passwords' which depends on the cached data).
   e.waitUntil(
     (async () => {
-      const cache = await caches.open(cacheName)
-      console.log(`[purity-todo.sw.js] Caching app shell`)
-      await cache.addAll(contentToCache)
+      const keys = await caches.keys()
+      await Promise.all(
+        keys
+          .filter(key => key !== cacheName && key.startsWith(cacheName))
+          .map(key => caches.delete(key))
+      )
     })()
   )
 })
 
-self.addEventListener("activate", e => {
-  console.log(`[purity-todo.sw.js] Activate`)
-  caches.keys().then(console.log)
-  e.waitUntil(
-    caches.keys().then(keyList => {
-      Promise.all(
-        keyList.map(key => {
-          console.log(`[purity-todo.sw.js] cache key =`, key)
-          if (key !== cacheName && key.startsWith(appScope)) {
-            // Do not delete other caches since this app shares the same origin as others
-            // (especially 'Lord of Passwords' which depends on the cached data).
-            caches.delete(key)
-          }
-        })
-      )
-    })
-  )
-})
+const isOwnFile = request =>
+  request.method === "GET" &&
+  new URL(request.url).origin === self.location.origin
+
+const respond = async request => {
+  const cache = await caches.open(cacheName)
+  try {
+    const response = await fetch(request, {cache: "no-cache"})
+    cache.put(request, response.clone())
+    return response
+  } catch {
+    return cache.match(request)
+  }
+}
 
 self.addEventListener("fetch", e => {
-  e.respondWith(
-    (async () => {
-      const r = await caches.match(e.request)
-      console.log(`[purity-todo.sw.js] Fetching resource: ${e.request.url}`)
-      if (r) {
-        return r
-      }
-      const response = await fetch(e.request)
-      if (e.request.url.endsWith(".js")) {
-        const cache = await caches.open(cacheName)
-        console.log(
-          `[purity-todo.sw.js] Caching new resource: ${e.request.url}`
-        )
-        cache.put(e.request, response.clone())
-      }
-      return response
-    })()
-  )
+  if (isOwnFile(e.request)) {
+    e.respondWith(respond(e.request))
+  }
 })
